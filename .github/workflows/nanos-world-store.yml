@@ -1,23 +1,18 @@
-name: publish to store.nanos.world
+name: Publish to nanos world Store
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
-    name: Publish package
     steps:
-      - uses: actions/checkout@v2
-      - name: Nanos Store Action
-        uses: nanos-world/nanos-store-action@v2.0
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v7
+
+      - uses: nanos-world/store-action@v2
         with:
-          # folder which contains the asset/package - if it's on root, leave it blank
-          folder: ''
-          # name of the asset/package
-          name: 'ts-fireworks-tools'
-          # API token - generate at https://store.nanos.world/settings/tokens/ and set under Settings -> Secrets -> Actions with name STORE_SECRET
-          token: ${{ secrets.STORE_SECRET }}
+          token: ${{ secrets.NANOS_WORLD_TOKEN }}
+          package: 'ts-fireworks'
