@@ -2,7 +2,7 @@
 
 A Firework Gun and Firework entity using the beautiful TS Fireworks assets. Shoot colorful fireworks into the sky with random bursts, colors and sounds.
 
-Made to work with [Sandbox](https://github.com/nanos-world/nanos-world-sandbox): the Firework Gun shows up in the Spawn Menu under the Tools tab. It is also a great example of how to create a custom Weapon and Prop with networked effects.
+Made to work with [Sandbox](https://nanos-world.com/store/packages/sandbox): the Firework Gun shows up in the Spawn Menu under the Tools tab. It is also a great example of how to create a custom Weapon and Prop with networked effects.
 
 
 ## Features
@@ -16,7 +16,7 @@ Made to work with [Sandbox](https://github.com/nanos-world/nanos-world-sandbox):
 
 ## Requirements
 
-- Asset Pack: `ts-fireworks` (loaded automatically)
+- Asset Pack: [TS Fireworks](https://nanos-world.com/store/assets/ts-fireworks) (loaded automatically)
 
 
 ## Installation

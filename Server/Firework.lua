@@ -11,7 +11,10 @@ Firework.particles = {
 
 
 function Firework:Constructor(location, rotation, forward_vector)
-	self.Super:Constructor(location or Vector(), rotation or Rotator(), "nanos-world::SM_None", CollisionType.StaticOnly, true, GrabMode.Disabled)
+	self.Super:Constructor(location or Vector(), rotation or Rotator(), "nanos-world::SM_None", {
+		collision_type = CollisionType.StaticOnly,
+		grab_mode = GrabMode.Disabled,
+	})
 
 	-- Impulses the Projectile forward
 	self:AddImpulse(forward_vector * 10000, true)

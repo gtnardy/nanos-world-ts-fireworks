@@ -5,12 +5,19 @@ function Firework:OnSpawn()
 	-- this way we must destroy it manually after all
 	-- The Asset Pack which we are using to get the particles contains two Shells: 'PS_TS_FireworksShell' and 'PS_TS_FireworksShell_Palm'
 	-- You can use the another one to get more cool effects!
-	local particle = Particle(Vector(), Rotator(), "ts-fireworks::PS_TS_FireworksShell", false, true)
+	local particle = Particle(Vector(), Rotator(), "ts-fireworks::PS_TS_FireworksShell", {
+		auto_destroy = false,
+	})
 
 	-- Attaches the particle to the projectile prop, will be auto destroyed after 1 seconds after the prop is destroyed
-	particle:AttachTo(self, AttachmentRule.SnapToTarget, "", 1)
+	particle:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 1,
+	})
 
-	local sound = Sound(Vector(), "ts-fireworks::A_Firework_Launch_Cue", false, true, SoundType.SFX, 1, 1.5, 400, 100000)
+	local sound = Sound(Vector(), "ts-fireworks::A_Firework_Launch_Cue", {
+		pitch = 1.5,
+		falloff_distance = 100000,
+	})
 	sound:AttachTo(self)
 end
 
@@ -22,10 +29,13 @@ function Firework:OnExplode(location, rotation, particle_asset)
 	end
 
 	-- Explosion sound
-	Sound(location, "ts-fireworks::A_Firework_Explosion_Fizz_Cue", false, true, SoundType.SFX, 3, 1, 400, 100000)
+	Sound(location, "ts-fireworks::A_Firework_Explosion_Fizz_Cue", {
+		volume = 3,
+		falloff_distance = 100000,
+	})
 
 	-- Spawns the Particle Explosion.
-	local particle_burst = Particle(location, Rotator(0, rotation.Yaw, 0), particle_asset, true, true)
+	local particle_burst = Particle(location, Rotator(0, rotation.Yaw, 0), particle_asset)
 
 	-- Those particles make it available to tweak some of their properties, let's set the BlastColor to red
 	particle_burst:SetParameterColor("BlastColor", Color.RandomPalette())
